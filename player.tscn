@@ -1,0 +1,1488 @@
+[gd_scene format=3 uid="uid://df8kf06rlhe6h"]
+
+[ext_resource type="Script" path="res://player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/first_floor_builder.gd" id="2_builder"]
+[ext_resource type="Script" path="res://scripts/second_floor_builder.gd" id="4_builder2"]
+[ext_resource type="Script" path="res://scripts/third_floor_builder.gd" id="5_builder3"]
+[ext_resource type="Texture2D" path="res://assets/textures/marble_floor.png" id="3_marble"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2mphm"]
+
+[sub_resource type="Sky" id="Sky_udhen"]
+sky_material = SubResource("ProceduralSkyMaterial_2mphm")
+
+[sub_resource type="Environment" id="Environment_ovdoy"]
+background_mode = 2
+sky = SubResource("Sky_udhen")
+ambient_light_source = 2
+ambient_light_color = Color(0.96, 0.96, 0.97, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_texture = ExtResource("3_marble")
+roughness = 0.25
+uv1_scale = Vector3(0.83, 0.83, 0.83)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ovdoy"]
+radius = 0.28
+height = 1.7
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ovdoy"]
+radius = 0.28
+height = 1.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6tcmp"]
+albedo_color = Color(0.96, 0.96, 0.95, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pnt2x"]
+albedo_color = Color(0.96, 0.96, 0.95, 1)
+
+[node name="Main" type="Node3D" unique_id=1951234462]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=2035864813]
+material_override = SubResource("StandardMaterial3D_floor")
+use_collision = true
+size = Vector3(100, 0.5, 100)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1787991791]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=229273010]
+environment = SubResource("Environment_ovdoy")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1932921743]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 23.5, 1.12, 3.2)
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1089552792]
+shape = SubResource("CapsuleShape3D_ovdoy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1648282567]
+mesh = SubResource("CapsuleMesh_ovdoy")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1819898243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73, 0)
+
+[node name="walls first floor" type="CSGCombiner3D" parent="." unique_id=1628275699]
+material_override = SubResource("StandardMaterial3D_6tcmp")
+use_collision = true
+
+[node name="Outside wall 7" type="CSGBox3D" parent="walls first floor" unique_id=1344147187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 4.6, -0.6140194)
+size = Vector3(0.4, 15.2, 73.5)
+
+[node name="Outside wall 5" type="CSGBox3D" parent="walls first floor" unique_id=159774468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.648533, 4.6, 36.06573)
+size = Vector3(18, 15.2, 0.4)
+
+[node name="Outside wall 4" type="CSGBox3D" parent="walls first floor" unique_id=1673225394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.655, 4.6, -0.61)
+size = Vector3(0.3, 15.2, 73.5)
+
+[node name="Outside wall 6" type="CSGBox3D" parent="walls first floor" unique_id=2118797377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.64, 4.6, -37.294975)
+size = Vector3(18, 15.2, 0.4)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="walls first floor" unique_id=117308554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.712776, 2.25, -23.072842)
+size = Vector3(18, 4, 0.2)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="walls first floor" unique_id=778028138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.100187, 2.25, 6.60009)
+size = Vector3(0.2, 4, 59)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="walls first floor" unique_id=464238277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.336586, 2.25, 6.6)
+size = Vector3(0.2, 4, 59)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="walls first floor" unique_id=260892396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.25, -16.886)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="walls first floor" unique_id=1779529177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.25, -3.1936665)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="walls first floor" unique_id=562250291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.25, 9.886095)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="walls first floor" unique_id=1628482983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.25, 23.074839)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="walls first floor" unique_id=119691954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 2.25, -2.9785738)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="walls first floor" unique_id=203549329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 2.25, 3.4258718)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="walls first floor" unique_id=487618590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 2.25, -12.521124)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="walls first floor" unique_id=175983329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 2.25, -16)
+size = Vector3(39.4, 4, 0.2)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="walls first floor" unique_id=882774667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 2.25, -18.5)
+size = Vector3(39.4, 4, 0.2)
+
+[node name="Outside wall 10" type="CSGBox3D" parent="walls first floor" unique_id=2177156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3, 4.6, -9)
+size = Vector3(32, 15.2, 0.4)
+
+[node name="Outside wall 9" type="CSGBox3D" parent="walls first floor" unique_id=432141057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.491428, 4.6, -16.783329)
+size = Vector3(0.4, 15.2, 16)
+
+[node name="Outside wall 8" type="CSGBox3D" parent="walls first floor" unique_id=277837613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.573036, 4.6, -24.975594)
+size = Vector3(32.2, 15.2, 0.4)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="walls first floor" unique_id=501407289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 2.25, -12.524)
+size = Vector3(0.2, 4, 7)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="walls first floor" unique_id=1510737235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.25, -12.524)
+size = Vector3(0.2, 4, 7)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="walls first floor" unique_id=876843593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7529984, 2.25, -12.524376)
+size = Vector3(0.2, 4, 7)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="walls first floor" unique_id=854638035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5713284, 2.25, -21.753117)
+size = Vector3(0.2, 4, 6.4)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="walls first floor" unique_id=1425024779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.25, -21.753)
+size = Vector3(0.2, 4, 6.4)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="walls first floor" unique_id=1789059818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.050589, 2.25, -21.753117)
+size = Vector3(0.2, 4, 6.4)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="walls first floor" unique_id=1484812881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 2.25, 13.655343)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="walls first floor" unique_id=380746069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 2.25, 16.75877)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="walls first floor" unique_id=193126628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 2.25, 24.99857)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="walls first floor" unique_id=1177434209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 2.25, 29.5)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="walls first floor" unique_id=51000183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.25, 29.693548)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="Outside wall 3" type="CSGBox3D" parent="walls first floor" unique_id=1202245899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.955, 2.7, 29.5)
+size = Vector3(31.3, 11.4, 0.4)
+
+[node name="Outside wall 1" type="CSGBox3D" parent="walls first floor" unique_id=976823399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.955, 2.7, 13.562424)
+size = Vector3(31.3, 11.4, 0.4)
+
+[node name="Outside wall 2" type="CSGBox3D" parent="walls first floor" unique_id=298019495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.71864, 2.7, 21.524017)
+size = Vector3(0.4, 11.4, 16.4)
+
+[node name="DoorCut" type="CSGBox3D" parent="walls first floor" unique_id=603759271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2260895, 2.25, -17.25335)
+operation = 2
+size = Vector3(1, 4, 2.3)
+
+[node name="DoorCut2" type="CSGBox3D" parent="walls first floor" unique_id=183909143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.822813, 2.25, -17.25335)
+operation = 2
+size = Vector3(1, 4, 2.3)
+
+[node name="DoorCut6" type="CSGBox3D" parent="walls first floor" unique_id=764780016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.72, 1.72, -23.07)
+operation = 2
+size = Vector3(1.95, 2.95, 0.8)
+
+[node name="DoorCut3" type="CSGBox3D" parent="walls first floor" unique_id=364917317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.243608, 2.25, 3.319972)
+operation = 2
+size = Vector3(1, 4, 12.8)
+
+[node name="DoorCut7" type="CSGBox3D" parent="walls first floor" unique_id=260113936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.36839, 2.25, -19.946678)
+operation = 2
+size = Vector3(1, 4, 5.9)
+
+[node name="DoorCut4" type="CSGBox3D" parent="walls first floor" unique_id=1514839975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.077238, 2.25, 0.21608424)
+operation = 2
+size = Vector3(1, 4, 6.2)
+
+[node name="DoorCut5" type="CSGBox3D" parent="walls first floor" unique_id=7406961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.114388, 2.25, 26.396456)
+operation = 2
+size = Vector3(1, 4, 6.4)
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="walls first floor" unique_id=1037936483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5023, 2.25, -20.439766)
+size = Vector3(0.2, 4, 5)
+
+[node name="Wall_ICT_Mini" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.25, 13.2)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="Wall_Muras_Mini" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.25, -7.2)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="Wall_WC_Right" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 2.25, -20.8)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="Wall_WC_Left" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.3, 2.25, 19.0)
+size = Vector3(7.5, 4, 0.2)
+
+[node name="DoorCut8" type="CSGBox3D" parent="walls first floor" unique_id=311954268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 2.0, -19.3)
+operation = 2
+size = Vector3(1.0, 3.5, 4.4)
+
+[node name="DoorCut_ICT2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.10, 1.72, 5.2)
+operation = 2
+size = Vector3(0.8, 2.95, 1.15)
+
+[node name="DoorCut_ConfHall" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.10, 1.72, 15.2)
+operation = 2
+size = Vector3(0.8, 2.95, 1.95)
+
+[node name="DoorCut_ConfEntry" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.66, 1.72, 15.2)
+operation = 2
+size = Vector3(0.9, 2.95, 1.95)
+
+[node name="DoorCut_ConfSide" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.66, 1.72, 27.0)
+operation = 2
+size = Vector3(0.9, 2.95, 2.0)
+
+[node name="DoorCut_RearExit" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.66, 2.0, 2.0)
+operation = 2
+size = Vector3(0.9, 3.5, 1.7)
+
+[node name="DoorCut_WC_Left" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.10, 1.72, 17.8)
+operation = 2
+size = Vector3(0.8, 2.95, 1.05)
+
+[node name="DoorCut_Sklad" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.10, 1.72, 21.8)
+operation = 2
+size = Vector3(0.8, 2.95, 1.15)
+
+[node name="DoorCut_Locker1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.10, 1.72, 27.0)
+operation = 2
+size = Vector3(0.8, 2.95, 1.1)
+
+[node name="DoorCut_Locker2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.10, 1.72, 28.4)
+operation = 2
+size = Vector3(0.8, 2.95, 1.1)
+
+[node name="DoorCut_Wardrobe" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.10, 1.72, 32.5)
+operation = 2
+size = Vector3(0.8, 2.95, 1.85)
+
+[node name="DoorCut_Robotics" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.10, 1.72, -11.0)
+operation = 2
+size = Vector3(0.8, 2.95, 1.15)
+
+[node name="DoorCut_SelfStudy1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.10, 1.85, -14.2)
+operation = 2
+size = Vector3(0.8, 3.2, 3.1)
+
+[node name="DoorCut_WCM" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.10, 1.38, -19.7)
+operation = 2
+size = Vector3(0.8, 2.25, 1.05)
+
+[node name="DoorCut_WCF" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.10, 1.38, -21.9)
+operation = 2
+size = Vector3(0.8, 2.25, 1.05)
+
+[node name="DoorCut_MurasMini" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.34, 1.85, -5.2)
+operation = 2
+size = Vector3(0.8, 3.2, 3.6)
+
+[node name="DoorCut_Muras" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.34, 1.72, -14.8)
+operation = 2
+size = Vector3(0.8, 2.95, 1.15)
+
+[node name="DoorCut_ICTMini" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.34, 1.72, 11.5)
+operation = 2
+size = Vector3(0.8, 2.95, 1.15)
+
+[node name="DoorCut_ICT1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.34, 1.72, 21.2)
+operation = 2
+size = Vector3(0.8, 2.95, 1.15)
+
+[node name="DoorCut_Podsobka" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.34, 1.72, 30.8)
+operation = 2
+size = Vector3(0.8, 2.95, 1.15)
+
+[node name="DoorCut_LabStudy" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 1.85, -16.0)
+operation = 2
+size = Vector3(3.2, 3.2, 0.8)
+
+[node name="DoorCut_WetLab" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 1.72, -16.0)
+operation = 2
+size = Vector3(1.15, 2.95, 0.8)
+
+[node name="DoorCut_WetMini" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0, 1.72, -16.0)
+operation = 2
+size = Vector3(1.15, 2.95, 0.8)
+
+[node name="DoorCut_ChemLab" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 1.72, -16.0)
+operation = 2
+size = Vector3(1.15, 2.95, 0.8)
+
+[node name="DoorCut_Accountant" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 1.72, -18.5)
+operation = 2
+size = Vector3(1.15, 2.95, 0.8)
+
+[node name="DoorCut_Physics" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.72, -18.5)
+operation = 2
+size = Vector3(1.15, 2.95, 0.8)
+
+[node name="DoorCut_SelfStudy2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0, 1.85, -18.5)
+operation = 2
+size = Vector3(3.7, 3.2, 0.8)
+
+[node name="DoorCut_BioLab" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 1.72, -18.5)
+operation = 2
+size = Vector3(1.85, 2.95, 0.8)
+
+[node name="WinCut_MainEntrance" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 1.9, 3.2)
+operation = 2
+size = Vector3(1.0, 3.3, 2.4)
+
+[node name="WinCut_FoyerR" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 2.0, -1.2)
+operation = 2
+size = Vector3(1.0, 3.1, 3.6)
+
+[node name="WinCut_FoyerL" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 2.0, 7.4)
+operation = 2
+size = Vector3(1.0, 3.1, 3.6)
+
+[node name="WinCut_ParrotExit" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 2.0, 26.8)
+operation = 2
+size = Vector3(1.0, 3.5, 4.4)
+
+[node name="WinCut_F1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 2.2, 32.8)
+operation = 2
+size = Vector3(1.0, 2.4, 2.4)
+
+[node name="WinCut_F2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 2.2, 20.5)
+operation = 2
+size = Vector3(1.0, 2.4, 2.4)
+
+[node name="WinCut_F3" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 2.2, 16.5)
+operation = 2
+size = Vector3(1.0, 2.4, 2.4)
+
+[node name="WinCut_F4" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 2.2, -10.0)
+operation = 2
+size = Vector3(1.0, 2.4, 2.4)
+
+[node name="WinCut_F5" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 2.2, -14.2)
+operation = 2
+size = Vector3(1.0, 2.4, 2.4)
+
+[node name="WinCut_F6" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 2.2, -26.5)
+operation = 2
+size = Vector3(1.0, 2.4, 2.4)
+
+[node name="WinCut_F7" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 2.2, -30.5)
+operation = 2
+size = Vector3(1.0, 2.4, 2.4)
+
+[node name="WinCut_F8" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 2.2, -34.2)
+operation = 2
+size = Vector3(1.0, 2.4, 2.4)
+
+[node name="WinCut_S1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 2.2, 36.07)
+operation = 2
+size = Vector3(2.6, 2.4, 1.0)
+
+[node name="WinCut_S2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 2.2, 36.07)
+operation = 2
+size = Vector3(2.6, 2.4, 1.0)
+
+[node name="WinCut_S3" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 2.2, -37.29)
+operation = 2
+size = Vector3(2.6, 2.4, 1.0)
+
+[node name="WinCut_S4" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7, 2.2, -37.29)
+operation = 2
+size = Vector3(2.6, 2.4, 1.0)
+
+[node name="WinCut_S5" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 2.2, -37.29)
+operation = 2
+size = Vector3(2.6, 2.4, 1.0)
+
+[node name="WinCut_LA0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.0, 2.2, -9.0)
+operation = 2
+size = Vector3(2.4, 2.4, 1.0)
+
+[node name="WinCut_LB0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.0, 2.2, -24.98)
+operation = 2
+size = Vector3(2.4, 2.4, 1.0)
+
+[node name="WinCut_LA1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 2.2, -9.0)
+operation = 2
+size = Vector3(2.4, 2.4, 1.0)
+
+[node name="WinCut_LB1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 2.2, -24.98)
+operation = 2
+size = Vector3(2.4, 2.4, 1.0)
+
+[node name="WinCut_LA2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0, 2.2, -9.0)
+operation = 2
+size = Vector3(2.4, 2.4, 1.0)
+
+[node name="WinCut_LB2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0, 2.2, -24.98)
+operation = 2
+size = Vector3(2.4, 2.4, 1.0)
+
+[node name="WinCut_LA3" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 2.2, -9.0)
+operation = 2
+size = Vector3(2.4, 2.4, 1.0)
+
+[node name="WinCut_LB3" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 2.2, -24.98)
+operation = 2
+size = Vector3(2.4, 2.4, 1.0)
+
+[node name="WinCut_LA4" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.2, -9.0)
+operation = 2
+size = Vector3(2.4, 2.4, 1.0)
+
+[node name="WinCut_LB4" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 2.2, -24.98)
+operation = 2
+size = Vector3(2.4, 2.4, 1.0)
+
+[node name="WinCut_CA0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.0, 2.2, 13.56)
+operation = 2
+size = Vector3(3.0, 2.4, 1.0)
+
+[node name="WinCut_CB0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.0, 2.2, 29.5)
+operation = 2
+size = Vector3(3.0, 2.4, 1.0)
+
+[node name="WinCut_CA1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0, 2.2, 13.56)
+operation = 2
+size = Vector3(3.0, 2.4, 1.0)
+
+[node name="WinCut_CB1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0, 2.2, 29.5)
+operation = 2
+size = Vector3(3.0, 2.4, 1.0)
+
+[node name="WinCut_CA2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 2.2, 13.56)
+operation = 2
+size = Vector3(3.0, 2.4, 1.0)
+
+[node name="WinCut_CB2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 2.2, 29.5)
+operation = 2
+size = Vector3(3.0, 2.4, 1.0)
+
+[node name="DoorCut2_F2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.66, 6.2, -17.25)
+operation = 2
+size = Vector3(1.0, 3.3, 2.4)
+
+[node name="DoorCut2_F3" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.66, 10.0, -17.25)
+operation = 2
+size = Vector3(1.0, 3.3, 2.4)
+
+[node name="WinCut_F2_Front_0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.42, 32.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F2_Front_1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.42, 20.2)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F2_Front_2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.42, 15.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F2_Front_3" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.42, 11.0)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F2_Front_4" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.42, 5.2)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F2_Front_5" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.42, -1.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F2_Front_6" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.42, -8.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F2_Front_7" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.42, -13.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F2_Front_8" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.42, -25.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F2_Front_9" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.42, -30.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F2_Front_10" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.42, -34.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F2_StairL" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.35, 25.4)
+operation = 2
+size = Vector3(1.0, 2.5, 2.8)
+
+[node name="WinCut_F2_StairR" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 6.35, -20.8)
+operation = 2
+size = Vector3(1.0, 2.5, 2.8)
+
+[node name="WinCut_F2_SN_0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 6.42, 36.07)
+operation = 2
+size = Vector3(2.4, 2.15, 1.0)
+
+[node name="WinCut_F2_SS_0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 6.42, -37.29)
+operation = 2
+size = Vector3(2.4, 2.15, 1.0)
+
+[node name="WinCut_F2_SN_1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 6.42, 36.07)
+operation = 2
+size = Vector3(2.4, 2.15, 1.0)
+
+[node name="WinCut_F2_SS_1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 6.42, -37.29)
+operation = 2
+size = Vector3(2.4, 2.15, 1.0)
+
+[node name="WinCut_F2_NWL_0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 6.42, -9.0)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F2_NWL_1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 6.42, -9.0)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F2_NWL_2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 6.42, -9.0)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F2_NWL_3" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 6.42, -9.0)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F2_NWR_0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5, 6.42, -24.98)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F2_NWR_1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0, 6.42, -24.98)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F2_NWR_2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0, 6.42, -24.98)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F2_NWR_3" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 6.42, -24.98)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F2_Locker" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 6.22, -24.98)
+operation = 2
+size = Vector3(2.5, 2.95, 1.0)
+
+[node name="WinCut_F3_Front_0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 10.17, 32.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F3_Front_1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 10.17, 19.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F3_Front_2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 10.17, 14.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F3_Front_3" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 10.17, 5.2)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F3_Front_4" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 10.17, -1.0)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F3_Front_5" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 10.17, -8.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F3_Front_6" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 10.17, -13.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F3_Front_7" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 10.17, -26.0)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F3_Front_8" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 10.17, -30.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F3_Front_9" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 10.17, -34.5)
+operation = 2
+size = Vector3(1.0, 2.15, 2.2)
+
+[node name="WinCut_F3_StairL" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 10.15, 25.9)
+operation = 2
+size = Vector3(1.0, 2.5, 2.8)
+
+[node name="WinCut_F3_StairR" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.81, 10.15, -20.8)
+operation = 2
+size = Vector3(1.0, 2.5, 2.8)
+
+[node name="WinCut_F3_SN_0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 10.17, 36.07)
+operation = 2
+size = Vector3(2.4, 2.15, 1.0)
+
+[node name="WinCut_F3_SS_0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 10.17, -37.29)
+operation = 2
+size = Vector3(2.4, 2.15, 1.0)
+
+[node name="WinCut_F3_SN_1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 10.17, 36.07)
+operation = 2
+size = Vector3(2.4, 2.15, 1.0)
+
+[node name="WinCut_F3_SS_1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 10.17, -37.29)
+operation = 2
+size = Vector3(2.4, 2.15, 1.0)
+
+[node name="WinCut_F3_NWL_0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.0, 10.17, -9.0)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F3_NWR_0" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.0, 10.17, -24.98)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F3_NWL_1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.0, 10.17, -9.0)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F3_NWR_1" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.0, 10.17, -24.98)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F3_NWL_2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.0, 10.17, -9.0)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F3_NWR_2" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.0, 10.17, -24.98)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F3_NWL_3" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 10.17, -9.0)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F3_NWR_3" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 10.17, -24.98)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F3_NWL_4" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 10.17, -9.0)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="WinCut_F3_NWR_4" type="CSGBox3D" parent="walls first floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 10.17, -24.98)
+operation = 2
+size = Vector3(2.2, 2.15, 1.0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="walls first floor" unique_id=1116100864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.929402, 0)
+operation = 2
+size = Vector3(100, 20, 100)
+
+[node name="Walls second floor" type="CSGCombiner3D" parent="." unique_id=575534190]
+material_override = SubResource("StandardMaterial3D_pnt2x")
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Walls second floor" unique_id=1655900635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.689981, 6.2, 18.59495)
+size = Vector3(0.2, 3.4, 34.5)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Walls second floor" unique_id=1791680874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.265936, 6.2, 21.900768)
+size = Vector3(0.2, 3.4, 28)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Walls second floor" unique_id=2139413160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.265936, 6.2, -20.841421)
+size = Vector3(0.2, 3.4, 32.5)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Walls second floor" unique_id=1553868737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.989, 6.2, 8)
+size = Vector3(9.5, 3.4, 0.2)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Walls second floor" unique_id=234968327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.989, 6.2, 18.539104)
+size = Vector3(9.5, 3.4, 0.2)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Walls second floor" unique_id=1898012002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.989, 6.2, 22.018475)
+size = Vector3(9.5, 3.4, 0.2)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Walls second floor" unique_id=1210098020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.989, 6.2, 28.897097)
+size = Vector3(9.5, 3.4, 0.2)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Walls second floor" unique_id=724251996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.989, 6.2, -4.7)
+size = Vector3(9.5, 3.4, 0.2)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Walls second floor" unique_id=1513764048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.989, 6.2, -17.742863)
+size = Vector3(9.5, 3.4, 0.2)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Walls second floor" unique_id=1542311858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.989, 6.2, -23.961353)
+size = Vector3(9.5, 3.4, 0.2)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Walls second floor" unique_id=1628368528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.989, 6.2, -27.163418)
+size = Vector3(9.5, 3.4, 0.2)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Walls second floor" unique_id=1212447067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.925243, 6.2, -20.841421)
+size = Vector3(0.2, 3.4, 32.5)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Walls second floor" unique_id=132499160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.767094, 6.2, 28.913643)
+size = Vector3(6.05, 3.4, 0.2)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Walls second floor" unique_id=907959702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.767094, 6.2, 22.125118)
+size = Vector3(6.05, 3.4, 0.2)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Walls second floor" unique_id=1446375369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.767094, 6.2, 18.374992)
+size = Vector3(6.05, 3.4, 0.2)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Walls second floor" unique_id=665928845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.767094, 6.2, 12.010216)
+size = Vector3(6.05, 3.4, 0.2)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Walls second floor" unique_id=1508308455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.767094, 6.2, 1.3801336)
+size = Vector3(6.05, 3.4, 0.2)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="Walls second floor" unique_id=1813733441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.828264, 6.2, -4.6868615)
+size = Vector3(6.1, 3.4, 0.2)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="Walls second floor" unique_id=552869295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.828264, 6.2, -13.4229965)
+size = Vector3(6.1, 3.4, 0.2)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="Walls second floor" unique_id=305420872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.359259, 6.2, -16.115204)
+size = Vector3(32, 3.4, 0.2)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="Walls second floor" unique_id=940613482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.359, 6.2, -18.4)
+size = Vector3(32, 3.4, 0.2)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="Walls second floor" unique_id=801504775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.828264, 6.2, -26.318268)
+size = Vector3(6.1, 3.4, 0.2)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="Walls second floor" unique_id=1485251473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.828264, 6.2, -23.437244)
+size = Vector3(6.1, 3.4, 0.2)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="Walls second floor" unique_id=1753144223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.828264, 6.2, -18.42231)
+size = Vector3(6.1, 3.4, 0.2)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="Walls second floor" unique_id=696808031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.250898, 6.2, 1.6789284)
+size = Vector3(0.2, 3.4, 12.7)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="Walls second floor" unique_id=1359551472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 6.2, -21.765)
+size = Vector3(0.2, 3.4, 6.5)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="Walls second floor" unique_id=2115959789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.402098, 6.2, -21.765333)
+size = Vector3(0.2, 3.4, 6.5)
+
+[node name="CSGBox3D28" type="CSGBox3D" parent="Walls second floor" unique_id=1423411373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.295938, 6.2, -21.765333)
+size = Vector3(0.2, 3.4, 6.5)
+
+[node name="CSGBox3D29" type="CSGBox3D" parent="Walls second floor" unique_id=286159234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.424099, 6.2, -20.51005)
+size = Vector3(0.2, 3.4, 8.7)
+
+[node name="CSGBox3D30" type="CSGBox3D" parent="Walls second floor" unique_id=1354136271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5884104, 6.2, -21.765333)
+size = Vector3(0.2, 3.4, 6.5)
+
+[node name="CSGBox3D31" type="CSGBox3D" parent="Walls second floor" unique_id=57531259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 6.2, -12.514)
+size = Vector3(0.2, 3.4, 7)
+
+[node name="CSGBox3D32" type="CSGBox3D" parent="Walls second floor" unique_id=1207862848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 6.2, -12.514)
+size = Vector3(0.2, 3.4, 7)
+
+[node name="Wall_F2_CenterCab" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.0, 6.2, 1.6)
+size = Vector3(7.4, 3.4, 0.2)
+
+[node name="DoorCut_F2_202" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.69, 6.0, 30.2)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_203" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.69, 6.0, 23.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_203a" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.69, 6.0, 19.8)
+operation = 2
+size = Vector3(0.8, 2.88, 1.05)
+
+[node name="DoorCut_F2_206" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.69, 6.0, 13.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_207" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.69, 6.0, 4.0)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_211" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.93, 6.0, -6.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_Cross" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.93, 6.2, -16.0)
+operation = 2
+size = Vector3(0.8, 3.4, 4.6)
+
+[node name="DoorCut_F2_WCM" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.93, 5.7, -21.0)
+operation = 2
+size = Vector3(0.8, 2.28, 1.0)
+
+[node name="DoorCut_F2_WCF" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.93, 5.7, -24.8)
+operation = 2
+size = Vector3(0.8, 2.28, 1.0)
+
+[node name="DoorCut_F2_213" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.93, 6.0, -29.0)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_201" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.27, 6.0, 32.0)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_StairL" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.27, 6.2, 25.4)
+operation = 2
+size = Vector3(0.8, 3.4, 6.2)
+
+[node name="DoorCut_F2_204" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.27, 6.0, 20.2)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_205" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.27, 6.0, 11.2)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_208" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.25, 6.0, 4.8)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_209" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.25, 6.0, -1.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_210" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.27, 6.0, -7.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_210b" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.27, 6.0, -15.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_StairR" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.27, 6.2, -20.8)
+operation = 2
+size = Vector3(0.8, 3.4, 5.8)
+
+[node name="DoorCut_F2_212" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.27, 6.0, -25.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.05)
+
+[node name="DoorCut_F2_214" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.27, 6.0, -29.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F2_215" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 6.0, -16.12)
+operation = 2
+size = Vector3(1.1, 2.88, 0.8)
+
+[node name="DoorCut_F2_218" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 6.0, -18.4)
+operation = 2
+size = Vector3(1.1, 2.88, 0.8)
+
+[node name="DoorCut_F2_217" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 6.0, -18.4)
+operation = 2
+size = Vector3(1.1, 2.88, 0.8)
+
+[node name="DoorCut_F2_Lockers" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.8, 6.2, -18.4)
+operation = 2
+size = Vector3(2.6, 3.4, 0.8)
+
+[node name="DoorCut_F2_216" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.42, 6.0, -17.25)
+operation = 2
+size = Vector3(0.8, 2.88, 1.85)
+
+[node name="DoorCut_F2_OpenNW" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 6.2, -16.12)
+operation = 2
+size = Vector3(3.8, 3.4, 0.8)
+
+[node name="DoorCut_F2_OpenNW2" type="CSGBox3D" parent="Walls second floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 6.2, -18.4)
+operation = 2
+size = Vector3(3.8, 3.4, 0.8)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=450569195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.60446745, 4.36, -0.612)
+material_override = SubResource("StandardMaterial3D_floor")
+use_collision = true
+size = Vector3(50.5, 0.4, 73.8)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D2" unique_id=1118210904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.38758, 0, 16.824482)
+operation = 2
+size = Vector3(10, 5, 50)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D2" unique_id=1961813031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.867664, 0, 2.9016874)
+operation = 2
+size = Vector3(61.808178, 5, 22.490784)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGBox3D2" unique_id=1078983045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.840109, 0, -35.56279)
+operation = 2
+size = Vector3(61.525536, 5, 22)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGBox3D2" unique_id=1805148470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.867664, 0, 41.249897)
+operation = 2
+size = Vector3(61.808178, 5, 22.579628)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGBox3D2" unique_id=1961450252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.746298, 0, 44.13445)
+operation = 2
+size = Vector3(24.748676, 5, 14.783466)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGBox3D2" unique_id=768769703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.950918, 0, -42.248207)
+operation = 2
+size = Vector3(36.863476, 5, 10.783203)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGBox3D2" unique_id=1893239590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.022837, 0, -37.491913)
+operation = 2
+size = Vector3(2, 2, 2)
+
+[node name="StairCut_Center" type="CSGBox3D" parent="CSGBox3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.15, 0, -0.59)
+operation = 2
+size = Vector3(5.5, 5, 2.7)
+
+[node name="StairCut_Left" type="CSGBox3D" parent="CSGBox3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.6, 0, 25.6)
+operation = 2
+size = Vector3(6.0, 5, 3.2)
+
+[node name="StairCut_Right" type="CSGBox3D" parent="CSGBox3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0, -20.65)
+operation = 2
+size = Vector3(4.2, 5, 3.1)
+
+[node name="FirstFloorDetails" type="Node3D" parent="."]
+script = ExtResource("2_builder")
+
+
+[node name="SlabThirdFloor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.60446745, 8.10, -0.612)
+material_override = SubResource("StandardMaterial3D_floor")
+use_collision = true
+size = Vector3(50.5, 0.4, 73.8)
+
+[node name="Cut_Courtyard" type="CSGBox3D" parent="SlabThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.87, 0, 2.90)
+operation = 2
+size = Vector3(61.81, 5, 22.49)
+
+[node name="Cut_NorthSide" type="CSGBox3D" parent="SlabThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.84, 0, -35.56)
+operation = 2
+size = Vector3(61.53, 5, 22)
+
+[node name="Cut_SouthSide" type="CSGBox3D" parent="SlabThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.87, 0, 41.25)
+operation = 2
+size = Vector3(61.81, 5, 22.58)
+
+[node name="Cut_ConfVoid" type="CSGBox3D" parent="SlabThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 0, 22.1)
+operation = 2
+size = Vector3(31.6, 5, 16.0)
+
+[node name="StairCut_F3_Left" type="CSGBox3D" parent="SlabThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.6, 0, 25.6)
+operation = 2
+size = Vector3(6.0, 5, 3.2)
+
+[node name="StairCut_F3_Right" type="CSGBox3D" parent="SlabThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0, -20.65)
+operation = 2
+size = Vector3(4.2, 5, 3.1)
+
+[node name="WallsThirdFloor" type="CSGCombiner3D" parent="."]
+material_override = SubResource("StandardMaterial3D_pnt2x")
+use_collision = true
+
+[node name="W3_CenterCab" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 10.0, -0.75)
+size = Vector3(0.2, 3.4, 6.5)
+
+[node name="W3_BackN" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 10.0, 19.8)
+size = Vector3(0.2, 3.4, 32.2)
+
+[node name="W3_BackS" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 10.0, -20.5)
+size = Vector3(0.2, 3.4, 33.2)
+
+[node name="W3_FrontN" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 10.0, 22.0)
+size = Vector3(0.2, 3.4, 28.0)
+
+[node name="W3_FrontS" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 10.0, -20.5)
+size = Vector3(0.2, 3.4, 33.2)
+
+[node name="W3_FrontCenter" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 10.0, 2.0)
+size = Vector3(0.2, 3.4, 12.2)
+
+[node name="W3_B1" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 10.0, 27.5)
+size = Vector3(6.2, 3.4, 0.2)
+
+[node name="W3_B2" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 10.0, 24.5)
+size = Vector3(6.2, 3.4, 0.2)
+
+[node name="W3_B3" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 10.0, 16.5)
+size = Vector3(6.2, 3.4, 0.2)
+
+[node name="W3_B4" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 10.0, 7.5)
+size = Vector3(6.2, 3.4, 0.2)
+
+[node name="W3_B5" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 10.0, 2.0)
+size = Vector3(6.2, 3.4, 0.2)
+
+[node name="W3_B6" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 10.0, -4.0)
+size = Vector3(6.2, 3.4, 0.2)
+
+[node name="W3_B7" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 10.0, -13.0)
+size = Vector3(6.2, 3.4, 0.2)
+
+[node name="W3_B8" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 10.0, -18.5)
+size = Vector3(6.2, 3.4, 0.2)
+
+[node name="W3_B9" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 10.0, -22.5)
+size = Vector3(6.2, 3.4, 0.2)
+
+[node name="W3_B10" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.8, 10.0, -26.8)
+size = Vector3(6.2, 3.4, 0.2)
+
+[node name="W3_F1" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 10.0, 29.5)
+size = Vector3(9.4, 3.4, 0.2)
+
+[node name="W3_F2" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 10.0, 22.5)
+size = Vector3(9.4, 3.4, 0.2)
+
+[node name="W3_F3" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 10.0, 11.0)
+size = Vector3(9.4, 3.4, 0.2)
+
+[node name="W3_F4" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 10.0, 8.0)
+size = Vector3(9.4, 3.4, 0.2)
+
+[node name="W3_F5" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.0, 10.0, 2.0)
+size = Vector3(7.6, 3.4, 0.2)
+
+[node name="W3_F6" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 10.0, -4.0)
+size = Vector3(9.4, 3.4, 0.2)
+
+[node name="W3_F7" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 10.0, -17.0)
+size = Vector3(9.4, 3.4, 0.2)
+
+[node name="W3_F8" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 10.0, -24.5)
+size = Vector3(9.4, 3.4, 0.2)
+
+[node name="W3_F9" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.0, 10.0, -27.5)
+size = Vector3(9.4, 3.4, 0.2)
+
+[node name="W3_NW_L" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 10.0, -16.0)
+size = Vector3(32.0, 3.4, 0.2)
+
+[node name="W3_NW_R" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.4, 10.0, -18.5)
+size = Vector3(32.0, 3.4, 0.2)
+
+[node name="W3_NW_L1" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.0, 10.0, -12.5)
+size = Vector3(0.2, 3.4, 7.0)
+
+[node name="W3_NW_L2" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 10.0, -12.5)
+size = Vector3(0.2, 3.4, 7.0)
+
+[node name="W3_NW_R1" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 10.0, -21.75)
+size = Vector3(0.2, 3.4, 6.5)
+
+[node name="W3_NW_R2" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.0, 10.0, -21.75)
+size = Vector3(0.2, 3.4, 6.5)
+
+[node name="W3_NW_R3" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 10.0, -21.75)
+size = Vector3(0.2, 3.4, 6.5)
+
+[node name="DoorCut_F3_301" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 9.75, 29.0)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F3_302" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 9.75, 26.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.05)
+
+[node name="DoorCut_F3_303" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 9.75, 18.0)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F3_304" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 9.75, 9.0)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F3_307" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 9.75, 1.0)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F3_310" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 9.75, -5.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F3_Cross" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 10.0, -15.8)
+operation = 2
+size = Vector3(0.8, 3.4, 5.2)
+
+[node name="DoorCut_F3_WCM" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 9.45, -20.5)
+operation = 2
+size = Vector3(0.8, 2.28, 1.0)
+
+[node name="DoorCut_F3_WCF" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 9.45, -24.5)
+operation = 2
+size = Vector3(0.8, 2.28, 1.0)
+
+[node name="DoorCut_F3_312" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 9.75, -29.0)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F3_305" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 9.75, 30.8)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F3_StairL" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 10.0, 25.9)
+operation = 2
+size = Vector3(0.8, 3.4, 6.8)
+
+[node name="DoorCut_F3_306" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 9.75, 12.8)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F3_308" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 9.75, 3.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F3_309" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 9.75, 0.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F3_311" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 9.75, -6.5)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F3_StairR" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 10.0, -20.8)
+operation = 2
+size = Vector3(0.8, 3.4, 6.2)
+
+[node name="DoorCut_F3_313" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 9.75, -26.0)
+operation = 2
+size = Vector3(0.8, 2.88, 1.05)
+
+[node name="DoorCut_F3_314" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.3, 9.75, -29.0)
+operation = 2
+size = Vector3(0.8, 2.88, 1.1)
+
+[node name="DoorCut_F3_315" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 9.75, -16.0)
+operation = 2
+size = Vector3(1.1, 2.88, 0.8)
+
+[node name="DoorCut_F3_316" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 9.75, -16.0)
+operation = 2
+size = Vector3(1.1, 2.88, 0.8)
+
+[node name="DoorCut_F3_317" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 9.75, -16.0)
+operation = 2
+size = Vector3(1.1, 2.88, 0.8)
+
+[node name="DoorCut_F3_318" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.0, 9.75, -18.5)
+operation = 2
+size = Vector3(1.1, 2.88, 0.8)
+
+[node name="DoorCut_F3_319" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.8, 9.75, -18.5)
+operation = 2
+size = Vector3(1.05, 2.88, 0.8)
+
+[node name="DoorCut_F3_320" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 9.75, -18.5)
+operation = 2
+size = Vector3(1.1, 2.88, 0.8)
+
+[node name="DoorCut_F3_321" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 9.75, -18.5)
+operation = 2
+size = Vector3(1.05, 2.88, 0.8)
+
+[node name="DoorCut_F3_OpenNW" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0, 10.0, -16.0)
+operation = 2
+size = Vector3(4.0, 3.4, 0.8)
+
+[node name="DoorCut_F3_OpenNW2" type="CSGBox3D" parent="WallsThirdFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0, 10.0, -18.5)
+operation = 2
+size = Vector3(4.0, 3.4, 0.8)
+
+[node name="SecondFloorDetails" type="Node3D" parent="."]
+script = ExtResource("4_builder2")
+
+[node name="ThirdFloorDetails" type="Node3D" parent="."]
+script = ExtResource("5_builder3")
